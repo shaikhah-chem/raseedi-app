@@ -3,7 +3,7 @@
 (function(){
   var CFG = {apiKey:"AIzaSyBq067CBAa0tLJxNMf60nObygvnRTgYwlI",authDomain:"chem-lab-shaikha.firebaseapp.com",projectId:"chem-lab-shaikha",storageBucket:"chem-lab-shaikha.firebasestorage.app",messagingSenderId:"305599144472",appId:"1:305599144472:web:ae27c01b81b925c238d96d"};
   var COL = "rxn_results";
-  var PTS_DONE = 2;    // نقطتان لإنهاء التحدي (15 تفاعلًا)
+  var PTS_DONE = 2;    // نقطتان لإنهاء التحدي (10 تفاعلات)
   var PTS_MASTER = 1;  // نقطة إضافية لمن تحصل على 80% فأكثر
   var MASTER = 80;
   if (typeof fetchItems !== "function" || typeof firebase === "undefined") return;

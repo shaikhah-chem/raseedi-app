@@ -79,7 +79,7 @@ input:focus,select:focus{border-color:var(--pri2)}
 <script>
 var FB_CFG = {apiKey:"AIzaSyBq067CBAa0tLJxNMf60nObygvnRTgYwlI",authDomain:"chem-lab-shaikha.firebaseapp.com",projectId:"chem-lab-shaikha",storageBucket:"chem-lab-shaikha.firebasestorage.app",messagingSenderId:"305599144472",appId:"1:305599144472:web:ae27c01b81b925c238d96d"};
 var COL = "rxn_results";
-var MIX = {dr:5, sr:3, dec:3, syn:2, comb:1, both:1}; /* 15 سؤالًا، والتركيز على الإحلال المزدوج (درس اليوم) */
+var MIX = {dr:2, sr:2, dec:2, syn:2, comb:1, both:1}; /* 10 تفاعلات: تفاعلان من كل نوع (الاحتراق: واحد احتراق فقط + واحد تكوين واحتراق معًا) */
 var PTS_OK = 10, PTS_HINT = 5;
 
 var db = null;
@@ -124,7 +124,7 @@ function home(){
       return '<div class="tk" style="background:' + T.color + '">' + T.icon + " " + T.name + "<small>" + T.gen + "</small></div>"; }).join("") + "</div>" +
    '<div style="text-align:right"><label class="field"><span>✍️ اسمك الثلاثي</span><input id="nm" maxlength="50" value="' + esc(st.name) + '" placeholder="مثال: نورة محمد العتيبي"></label>' +
    '<div class="field"><span>🏫 شعبتك</span><div class="secs">' + ["ج","د","هـ"].map(function(s){ return '<button data-s="' + s + '" class="' + (st.sec === s ? "on" : "") + '">' + s + "</button>"; }).join("") + "</div></div></div>" +
-   '<p class="mut" style="font-size:16px">15 تفاعلًا • صنّفي كل تفاعل (بدون وزن) • 10 نقاط للإجابة الصحيحة، و5 نقاط إن استعملتِ التلميح 💡</p>' +
+   '<p class="mut" style="font-size:16px">10 تفاعلات (تفاعلان من كل نوع) • صنّفي كل تفاعل (بدون وزن) • 10 نقاط للإجابة الصحيحة، و5 نقاط إن استعملتِ التلميح 💡</p>' +
    '<button class="btn w" id="go">ابدئي التحدي 🚀</button></div>';
   [].forEach.call(document.querySelectorAll("[data-s]"), function(b){ b.onclick = function(){ st.sec = b.dataset.s; home2(); }; });
   $("#nm").oninput = function(){ st.name = this.value; };
