@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المعلمة — تحدي تصنيف التفاعلات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1fb;--ink:#22223b;--mut:#6c6a80;--pri:#5f3dc4;--pri2:#7950f2;--ok:#2b8a3e;--bad:#c92a2a;--gold:#f59f00}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1150px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(95,61,196,.1);padding:18px;margin-bottom:14px}
+h1{margin:0;color:var(--pri);font-size:26px}
+.mut{color:var(--mut)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff}
+.btn.o{background:#fff;color:var(--pri);border:2px solid #d0bfff}
+.btn.s{padding:5px 10px;font-size:14px}
+input,select{font:inherit;font-size:16px;padding:9px 12px;border:2px solid #d0bfff;border-radius:12px;background:#fff}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{font:inherit;font-weight:800;font-size:17px;padding:10px 18px;border-radius:14px;border:2px solid #d0bfff;background:#fff;color:var(--pri);cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ok)}
+.live i{width:10px;height:10px;border-radius:50%;background:#40c057;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+/* المتصدرون */
+.board{background:linear-gradient(160deg,#3b1f8f,#5f3dc4 55%,#ae3ec9);color:#fff;border-radius:26px;padding:22px;min-height:70vh}
+.board h2{text-align:center;font-size:clamp(26px,3.6vw,44px);margin:0 0 4px}
+.board .sub{text-align:center;opacity:.85;font-size:18px}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:22px 0}
+.pd{width:min(28%,230px);text-align:center}
+.pd .nm{font-weight:800;font-size:clamp(17px,2.1vw,26px);margin-bottom:6px;min-height:2.4em;display:flex;align-items:flex-end;justify-content:center}
+.pd .blk{border-radius:18px 18px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.pd .blk .m{font-size:46px}.pd .blk .p{font-size:clamp(20px,2.4vw,30px)}
+.p1 .blk{height:210px;background:linear-gradient(#ffd43b,#f59f00);color:#5c3d00}
+.p2 .blk{height:160px;background:linear-gradient(#e9ecef,#adb5bd);color:#343a40}
+.p3 .blk{height:125px;background:linear-gradient(#ffc078,#d9480f);color:#fff}
+.rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.ri{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.13);border-radius:14px;padding:10px 14px;font-size:clamp(16px,1.7vw,21px)}
+.ri .n{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-weight:800}
+.ri .nm{flex:1;font-weight:700}
+.ri .sec{opacity:.75;font-size:.8em}
+.ri .pt{font-weight:800;color:#ffe066}
+.prog{font-size:.75em;background:#40c057;color:#fff;border-radius:99px;padding:2px 8px}
+/* جدول */
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 6px;border-bottom:1px solid #eee;text-align:right;font-size:15px}
+th{background:#f3f0ff;position:sticky;top:0}
+.tsc{max-height:65vh;overflow:auto}
+.chip{display:inline-block;border-radius:99px;padding:2px 8px;font-size:13px;font-weight:700}
+.good{background:#ebfbee;color:var(--ok)}.mid{background:#fff9db;color:#e67700}.low{background:#fff5f5;color:var(--bad)}
+.tb{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:18px}
+.tb .lb{width:150px;font-weight:800}
+.tb .tr{flex:1;height:26px;background:#f1f3f5;border-radius:99px;overflow:hidden}
+.tb .tr i{display:block;height:100%;border-radius:99px}
+.tb .v{width:110px;font-weight:800}
+.mini{direction:ltr;font-family:"Times New Roman",serif;font-size:17px}
+.mini sub{font-size:.65em}.mini .co{color:#d6336c}
+.login{max-width:420px;margin:60px auto;text-align:center}
+.login input{width:100%;margin:6px 0}
+.credit{position:fixed;left:10px;bottom:6px;font-size:11px;color:#9a97ad}
+.fs .wrap{max-width:none}
+.fs .hidefs{display:none}
+.stat{display:flex;gap:10px;flex-wrap:wrap}
+.stat div{flex:1;min-width:140px;background:#f8f6ff;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="card login">⏳ جارٍ التحميل…</div></div>
+<div class="credit">تنفيذ المعلمة: أ. شيخه المطيري</div>
+<script src="bank.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var FB_CFG = {apiKey:"AIzaSyBq067CBAa0tLJxNMf60nObygvnRTgYwlI",authDomain:"chem-lab-shaikha.firebaseapp.com",projectId:"chem-lab-shaikha",storageBucket:"chem-lab-shaikha.firebasestorage.app",messagingSenderId:"305599144472",appId:"1:305599144472:web:ae27c01b81b925c238d96d"};
+var COL = "rxn_results";
+var RULES = 'match /rxn_results/{id} {\n  allow create, update: if request.resource.data.name is string\n    && request.resource.data.name.size() < 60\n    && request.resource.data.score is number\n    && request.resource.data.score <= 200;\n  allow read, delete: if request.auth != null;\n}';
+firebase.initializeApp(FB_CFG);
+var auth = firebase.auth(), db = firebase.firestore();
+var $ = function(s){ return document.querySelector(s); }, app = $("#app");
+var rows = [], unsub = null, ui = {tab:"board", sec:"all", day:"today", err:""};
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function norm(n){ return String(n || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim(); }
+function isTest(r){ return /تجربه المعلمه|اختبار/.test(norm(r.name)); }
+function tms(r){ return r.ts && r.ts.toMillis ? r.ts.toMillis() : (r.startedAt || 0); }
+function sameDay(ms){ var a = new Date(ms), b = new Date(); return a.toDateString() === b.toDateString(); }
+function cls(p){ return p >= 80 ? "good" : p >= 50 ? "mid" : "low"; }
+function fmtT(s){ s = +s || 0; return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+auth.onAuthStateChanged(function(u){ if (u) listen(); else { if (unsub) unsub(); unsub = null; login(); } });
+
+function login(msg){
+  app.innerHTML = '<div class="card login"><div style="font-size:50px">🔐</div><h1>لوحة المعلمة</h1><p class="mut">تحدي تصنيف التفاعلات الكيميائية<br>(نفس حساب لوحة مختبر المركبات الأيونية)</p>' +
+    '<input id="em" type="email" dir="ltr" placeholder="البريد" value="shaikhahteacher@gmail.com"><input id="pw" type="password" placeholder="كلمة المرور">' +
+    '<button class="btn" id="li" style="width:100%;margin-top:8px">دخول</button><p id="msg" style="color:var(--bad)">' + (msg || "") + "</p></div>";
+  $("#pw").onkeydown = function(e){ if (e.key === "Enter") $("#li").click(); };
+  $("#li").onclick = function(){ $("#msg").textContent = "⏳"; auth.signInWithEmailAndPassword($("#em").value.trim(), $("#pw").value).catch(function(){ $("#msg").textContent = "البريد أو كلمة المرور غير صحيحة"; }); };
+}
+function listen(){
+  if (unsub) return;
+  render();
+  unsub = db.collection(COL).onSnapshot(function(s){
+    rows = []; ui.err = ""; s.forEach(function(d){ var v = d.data(); v._id = d.id; rows.push(v); }); render();
+  }, function(e){ ui.err = e.code || String(e); render(); });
+}
+
+function filtered(){
+  return rows.filter(function(r){ return !isTest(r) && (ui.sec === "all" || r.section === ui.sec) && (ui.day === "all" || sameDay(tms(r))); });
+}
+/* أفضل محاولة لكل طالبة */
+function best(list){
+  var m = {};
+  list.forEach(function(r){ var k = norm(r.name) + "|" + r.section, b = m[k];
+    if (!b || (r.score > b.score) || (r.score === b.score && r.done && !b.done) || (r.score === b.score && (r.secs || 1e9) < (b.secs || 1e9) && r.done === b.done)) m[k] = r; });
+  return Object.keys(m).map(function(k){ return m[k]; }).sort(function(a, b){ return b.score - a.score || (a.secs || 1e9) - (b.secs || 1e9); });
+}
+
+function render(){
+  var L = filtered();
+  var head =
+   '<div class="card hidefs"><div class="bar"><div><h1>🏆 لوحة المعلمة — تحدي تصنيف التفاعلات</h1><span class="live"><i></i> مباشر</span> <span class="mut">• رابط الطالبات: <b dir="ltr" id="lnk"></b></span></div><span class="sp"></span>' +
+   '<select id="fs"><option value="all">كل الشعب</option><option value="ج">شعبة ج</option><option value="د">شعبة د</option><option value="هـ">شعبة هـ</option></select>' +
+   '<select id="fd"><option value="today">اليوم فقط</option><option value="all">كل الأيام</option></select>' +
+   '<button class="btn o" id="out">خروج</button></div>' +
+   '<div class="tabs">' + [["board","🏆 المتصدرون"],["res","📋 النتائج"],["an","📊 تحليل الأنواع"]].map(function(t){ return '<button data-tab="' + t[0] + '" class="' + (ui.tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") +
+   '<span class="sp"></span><button class="btn o" id="full">⛶ عرض على الشاشة</button></div></div>';
+  var err = ui.err ? '<div class="card" style="background:#fff5f5"><b style="color:var(--bad)">⚠️ تعذّر قراءة النتائج (' + esc(ui.err) + ")</b>" +
+    (ui.err === "permission-denied" ? '<p>خطوة واحدة لمرة واحدة: افتحي Firebase Console ← مشروع <b dir="ltr">chem-lab-shaikha</b> ← Firestore Database ← Rules، والصقي هذا داخل <span dir="ltr">match /databases/{database}/documents { … }</span> ثم Publish:</p><pre dir="ltr" style="background:#f8f9fa;padding:10px;border-radius:10px;overflow:auto">' + esc(RULES) + '</pre><button class="btn s" id="cp">📋 نسخ القاعدة</button>' : "") + "</div>" : "";
+  var body = ui.tab === "board" ? board(L) : ui.tab === "res" ? results(L) : analysis(L);
+  app.innerHTML = head + err + body;
+  $("#lnk").textContent = location.href.replace(/teacher\.html.*$/, "");
+  $("#fs").value = ui.sec; $("#fd").value = ui.day;
+  $("#fs").onchange = function(){ ui.sec = this.value; render(); };
+  $("#fd").onchange = function(){ ui.day = this.value; render(); };
+  $("#out").onclick = function(){ auth.signOut(); };
+  $("#full").onclick = function(){ document.body.classList.add("fs"); ui.tab = "board"; render(); try { document.documentElement.requestFullscreen(); } catch(e){} };
+  if ($("#cp")) $("#cp").onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(RULES).then(function(){ $("#cp").textContent = "✅ نُسخت"; }); };
+  [].forEach.call(document.querySelectorAll("[data-tab]"), function(b){ b.onclick = function(){ ui.tab = b.dataset.tab; render(); }; });
+  [].forEach.call(document.querySelectorAll("[data-del]"), function(b){ b.onclick = function(){ if (confirm("حذف هذه المحاولة نهائيًا؟")) db.collection(COL).doc(b.dataset.del).delete(); }; });
+  if ($("#csv")) $("#csv").onclick = function(){ csv(L); };
+  if ($("#xfs")) $("#xfs").onclick = function(){ document.body.classList.remove("fs"); try { document.exitFullscreen(); } catch(e){} render(); };
+}
+document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement && document.body.classList.contains("fs")) { document.body.classList.remove("fs"); render(); } });
+
+function board(L){
+  var B = best(L), top = B.slice(0, 3), rest = B.slice(3, 23);
+  var secTxt = ui.sec === "all" ? "أول ثانوي — كل الشعب" : "أول ثانوي — شعبة " + ui.sec;
+  var pd = function(r, k){ if (!r) return '<div class="pd p' + k + '"><div class="nm">—</div><div class="blk"><div class="m">' + ["","🥇","🥈","🥉"][k] + "</div></div></div>";
+    return '<div class="pd p' + k + '"><div class="nm">' + esc(r.name) + '</div><div class="blk"><div class="m">' + ["","🥇","🥈","🥉"][k] + '</div><div class="p">' + r.score + " ⭐</div><div>" + (r.done ? r.pct + "%" : '<span class="prog">تجيب الآن ' + (r.answered || 0) + "/" + r.total + "</span>") + "</div></div></div>"; };
+  return '<div class="board">' + (document.body.classList.contains("fs") ? '<button class="btn o s" id="xfs" style="float:left">✕</button>' : "") +
+    '<h2>🏆 متصدرات تحدي تصنيف التفاعلات</h2><div class="sub">' + secTxt + " • " + B.length + " طالبة</div>" +
+    (B.length ? '<div class="podium">' + pd(top[1], 2) + pd(top[0], 1) + pd(top[2], 3) + "</div>" : '<p class="sub" style="margin-top:60px;font-size:24px">⏳ بانتظار دخول الطالبات…</p>') +
+    '<div class="rk">' + rest.map(function(r, i){ return '<div class="ri"><span class="n">' + (i + 4) + '</span><span class="nm">' + esc(r.name) + ' <span class="sec">' + esc(r.section) + "</span></span>" +
+      (r.done ? "" : '<span class="prog">' + (r.answered || 0) + "/" + r.total + "</span>") + '<span class="pt">' + r.score + " ⭐</span></div>"; }).join("") + "</div></div>";
+}
+
+function results(L){
+  var B = best(L), done = B.filter(function(r){ return r.done; });
+  var avg = done.length ? Math.round(done.reduce(function(s, r){ return s + r.pct; }, 0) / done.length) : 0;
+  var all = L.slice().sort(function(a, b){ return tms(b) - tms(a); });
+  return '<div class="card"><div class="stat"><div><b>' + B.length + '</b>طالبة دخلت</div><div><b>' + done.length + '</b>أنهت التحدي</div><div><b>' + avg + '%</b>متوسط الإتقان</div><div><b>' + done.filter(function(r){ return r.pct >= 80; }).length + '</b>أتقنت (80% فأكثر)</div></div></div>' +
+   '<div class="card"><div class="bar"><h3 style="margin:0">أفضل محاولة لكل طالبة</h3><span class="sp"></span><button class="btn o s" id="csv">⬇️ تصدير Excel (CSV)</button></div><div class="tsc"><table><tr><th>#</th><th>الطالبة</th><th>الشعبة</th><th>النقاط</th><th>الصحيحة</th><th>النسبة</th>' +
+   RXN_ORDER.map(function(k){ return "<th>" + RXN_TYPES[k].name + "</th>"; }).join("") + "<th>الزمن</th><th>المحاولات</th></tr>" +
+   B.map(function(r, i){ var n = L.filter(function(x){ return norm(x.name) === norm(r.name) && x.section === r.section; }).length;
+     return "<tr><td>" + (i + 1) + "</td><td><b>" + esc(r.name) + "</b></td><td>" + esc(r.section) + "</td><td>" + r.score + "</td><td>" + r.correct + "/" + r.total + "</td><td>" +
+      (r.done ? '<span class="chip ' + cls(r.pct) + '">' + r.pct + "%</span>" : '<span class="chip mid">لم تُنهِ (' + (r.answered || 0) + ")</span>") + "</td>" +
+      RXN_ORDER.map(function(k){ var v = (r.byType || {})[k] || [0, 0]; return "<td>" + (v[1] ? v[0] + "/" + v[1] : "—") + "</td>"; }).join("") +
+      "<td>" + fmtT(r.secs) + "</td><td>" + n + "</td></tr>"; }).join("") + "</table></div></div>" +
+   '<div class="card"><details><summary><b>كل المحاولات (' + all.length + ")</b> — للحذف</summary><div class=tsc><table><tr><th>الوقت</th><th>الطالبة</th><th>الشعبة</th><th>النقاط</th><th>الحالة</th><th></th></tr>" +
+   all.map(function(r){ return "<tr><td>" + new Date(tms(r)).toLocaleString("ar-SA-u-nu-latn", {dateStyle:"short", timeStyle:"short"}) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.section) + "</td><td>" + r.score + "</td><td>" + (r.done ? "أنهت" : "لم تُنهِ") + '</td><td><button class="btn o s" data-del="' + r._id + '">🗑</button></td></tr>'; }).join("") + "</table></div></details></div>";
+}
+
+function analysis(L){
+  var D = L.filter(function(r){ return r.done; }), T = {}, Q = {};
+  RXN_ORDER.forEach(function(k){ T[k] = [0, 0]; });
+  D.forEach(function(r){ (r.answers || []).forEach(function(a){ if (!T[a.t]) return; T[a.t][1]++; if (a.ok) T[a.t][0]++;
+    Q[a.id] = Q[a.id] || {ok:0, n:0, picks:{}}; Q[a.id].n++; if (a.ok) Q[a.id].ok++; else Q[a.id].picks[a.pick] = (Q[a.id].picks[a.pick] || 0) + 1; }); });
+  var hard = Object.keys(Q).filter(function(id){ return Q[id].n >= 2; }).sort(function(a, b){ return Q[a].ok / Q[a].n - Q[b].ok / Q[b].n; }).slice(0, 8);
+  return '<div class="card"><h3 style="margin-top:0">📊 نسبة الإجابات الصحيحة لكل نوع (المحاولات المكتملة: ' + D.length + ")</h3>" +
+   RXN_ORDER.map(function(k){ var v = T[k], p = v[1] ? Math.round(v[0] / v[1] * 100) : 0;
+     return '<div class="tb"><span class="lb">' + RXN_TYPES[k].icon + " " + RXN_TYPES[k].name + '</span><span class="tr"><i style="width:' + p + "%;background:" + RXN_TYPES[k].color + '"></i></span><span class="v">' + (v[1] ? p + "% (" + v[0] + "/" + v[1] + ")" : "—") + "</span></div>"; }).join("") + "</div>" +
+   '<div class="card"><h3 style="margin-top:0">🧐 أصعب التفاعلات على الطالبات</h3>' + (hard.length ? "<table><tr><th>التفاعل</th><th>نوعه</th><th>نسبة الصحيح</th><th>أكثر خطأ شائع</th><th>الكتاب</th></tr>" +
+   hard.map(function(id){ var q = RXN_BANK.find(function(x){ return x.id === id; }); if (!q) return ""; var s = Q[id], p = Math.round(s.ok / s.n * 100);
+     var w = Object.keys(s.picks).sort(function(a, b){ return s.picks[b] - s.picks[a]; })[0];
+     return '<tr><td class="mini">' + rxnFmt(q.eq) + "</td><td>" + RXN_TYPES[q.t].name + (q.also ? " + تكوين" : "") + '</td><td><span class="chip ' + cls(p) + '">' + p + "%</span> (" + s.n + ")</td><td>" + (w ? "اختارت " + s.picks[w] + ": " + RXN_TYPES[w].name : "—") + "</td><td>" + q.p + "</td></tr>"; }).join("") + "</table>" : '<p class="mut">تظهر بعد أن تُنهي الطالبات التحدي.</p>') + "</div>";
+}
+
+function csv(L){
+  var B = best(L), hdr = ["الطالبة","الشعبة","النقاط","الصحيحة","من","النسبة","أنهت"].concat(RXN_ORDER.map(function(k){ return RXN_TYPES[k].name; })).concat(["الزمن"]);
+  var lines = [hdr].concat(B.map(function(r){ return [r.name, r.section, r.score, r.correct, r.total, r.pct + "%", r.done ? "نعم" : "لا"]
+    .concat(RXN_ORDER.map(function(k){ var v = (r.byType || {})[k] || [0, 0]; return v[1] ? v[0] + " من " + v[1] : ""; })).concat([fmtT(r.secs)]); }));
+  var s = "﻿" + lines.map(function(l){ return l.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s], {type:"text/csv;charset=utf-8"}));
+  a.download = "نتائج تصنيف التفاعلات " + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+}
+</script>
+</body>
+</html>

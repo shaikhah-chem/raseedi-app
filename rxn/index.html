@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي تصنيف التفاعلات الكيميائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1fb;--card:#fff;--ink:#22223b;--mut:#6c6a80;--pri:#5f3dc4;--pri2:#7950f2;--ok:#2b8a3e;--okS:#ebfbee;--bad:#c92a2a;--badS:#fff5f5;--gold:#f59f00}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(circle at 15% 10%,#e5dbff 0,transparent 40%),radial-gradient(circle at 90% 90%,#ffdeeb 0,transparent 40%),var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 8px 30px rgba(95,61,196,.12);padding:22px}
+h1{font-size:clamp(24px,4.5vw,36px);margin:0 0 6px;color:var(--pri)}
+.mut{color:var(--mut)}
+.hero{text-align:center}
+.hero .em{font-size:56px}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-weight:700;margin-bottom:6px}
+input,select{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid #d0bfff;border-radius:14px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--pri2)}
+.secs{display:flex;gap:10px}
+.secs button{flex:1;font:inherit;font-size:22px;font-weight:800;padding:12px;border-radius:14px;border:2px solid #d0bfff;background:#fff;color:var(--pri);cursor:pointer}
+.secs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn{font:inherit;font-weight:800;font-size:20px;border:0;border-radius:16px;padding:14px 22px;cursor:pointer;background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;box-shadow:0 6px 16px rgba(95,61,196,.3)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.o{background:#fff;color:var(--pri);border:2px solid var(--pri2);box-shadow:none}
+.btn.w{width:100%}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.tk{border-radius:14px;padding:10px 6px;text-align:center;color:#fff;font-weight:800;font-size:15px}
+.tk small{display:block;direction:ltr;font-weight:500;font-size:13px;opacity:.95;margin-top:3px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.bar{flex:1;min-width:120px;height:12px;background:#e5dbff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri2),#e64980);width:0;transition:width .4s}
+.qh{font-weight:800;color:var(--mut);margin:0 0 6px}
+.eq{direction:ltr;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(22px,4.4vw,38px);background:#f8f6ff;border:2px dashed #b197fc;border-radius:18px;padding:22px 10px;margin:6px 0 16px;line-height:1.6;word-spacing:4px}
+.eq sub{font-size:.58em}.eq sub.st{color:#868e96;font-style:italic}
+.eq .sp{white-space:nowrap}.eq .co{color:#d6336c}.eq .ar{color:var(--pri);margin:0 6px}.eq .ar small{display:block;font-size:.5em;line-height:.6}.eq .op{margin:0 4px;color:#495057}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{font:inherit;cursor:pointer;border:3px solid transparent;border-radius:18px;padding:14px 8px;color:#fff;font-size:21px;font-weight:800;text-align:center;transition:transform .12s,opacity .2s;box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.opt:hover{transform:translateY(-2px)}
+.opt .g{display:block;direction:ltr;font-size:14px;font-weight:600;opacity:.95;margin-top:4px;min-height:18px}
+.opt.dim{opacity:.35}
+.opt.right{border-color:#fff;outline:4px solid var(--ok);opacity:1}
+.opt.wrong{outline:4px solid var(--bad);opacity:1}
+.opts.nogen .g{visibility:hidden}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:18px;line-height:1.8;display:none}
+.fb.ok{display:block;background:var(--okS);border:2px solid #8ce99a}
+.fb.bad{display:block;background:var(--badS);border:2px solid #ffa8a8}
+.fb .src{font-size:14px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.row .sp1{flex:1}
+.hintb{background:#fff4e6;color:#d9480f;border:2px solid #ffc078;box-shadow:none;font-size:17px;padding:10px 16px}
+.res{text-align:center}
+.big{font-size:64px;font-weight:800;color:var(--pri);line-height:1}
+.stars{font-size:44px;letter-spacing:6px;margin:6px 0}
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:17px}
+.tbl td,.tbl th{padding:8px;border-bottom:1px solid #eee;text-align:right}
+.mini{direction:ltr;font-family:"Times New Roman",serif;font-size:17px}
+.mini sub{font-size:.65em}
+.save{font-size:15px;margin-top:10px}
+.credit{position:fixed;left:10px;bottom:6px;font-size:11px;color:#9a97ad;opacity:.8}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+@media(max-width:600px){.types{grid-template-columns:repeat(2,1fr)}.opt{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="credit">تنفيذ المعلمة: أ. شيخه المطيري</div>
+
+<script src="bank.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var FB_CFG = {apiKey:"AIzaSyBq067CBAa0tLJxNMf60nObygvnRTgYwlI",authDomain:"chem-lab-shaikha.firebaseapp.com",projectId:"chem-lab-shaikha",storageBucket:"chem-lab-shaikha.firebasestorage.app",messagingSenderId:"305599144472",appId:"1:305599144472:web:ae27c01b81b925c238d96d"};
+var COL = "rxn_results";
+var MIX = {dr:5, sr:3, dec:3, syn:2, comb:1, both:1}; /* 15 سؤالًا، والتركيز على الإحلال المزدوج (درس اليوم) */
+var PTS_OK = 10, PTS_HINT = 5;
+
+var db = null;
+try { firebase.initializeApp(FB_CFG); db = firebase.firestore(); } catch(e) {}
+
+var $ = function(s){ return document.querySelector(s); };
+var app = $("#app");
+var st = {name:"", sec:"", qs:[], i:0, score:0, correct:0, hint:false, ans:[], t0:0, id:"", sent:"wait"};
+try { var last = JSON.parse(localStorage.getItem("rxn_me") || "{}"); st.name = last.name || ""; st.sec = last.sec || ""; } catch(e){}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pick(f, n){ return shuffle(RXN_BANK.filter(f)).slice(0, n); }
+function buildRound(){
+  var q = [].concat(
+    pick(function(x){ return x.t === "dr"; }, MIX.dr),
+    pick(function(x){ return x.t === "sr"; }, MIX.sr),
+    pick(function(x){ return x.t === "dec"; }, MIX.dec),
+    pick(function(x){ return x.t === "syn"; }, MIX.syn),
+    pick(function(x){ return x.t === "comb" && !x.also; }, MIX.comb),
+    pick(function(x){ return x.also; }, MIX.both));
+  return shuffle(q);
+}
+
+/* أصوات خفيفة */
+var AC = null;
+function beep(ok){
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    var notes = ok ? [523, 659, 784] : [330, 247];
+    notes.forEach(function(f, k){ var o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.type = "sine";
+      g.gain.setValueAtTime(.18, AC.currentTime + k * .11); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + k * .11 + .25);
+      o.connect(g); g.connect(AC.destination); o.start(AC.currentTime + k * .11); o.stop(AC.currentTime + k * .11 + .26); });
+  } catch(e){}
+}
+
+/* ===== الشاشة الأولى ===== */
+function home(){
+  app.innerHTML =
+   '<div class="card hero pop"><div class="em">⚗️🔀</div><h1>تحدي تصنيف التفاعلات الكيميائية</h1>' +
+   '<p class="mut" style="margin:0">كيمياء 1 – أول ثانوي • الدرس 4-2 • التفاعلات من كتابك</p>' +
+   '<div class="types">' + RXN_ORDER.map(function(k){ var T = RXN_TYPES[k];
+      return '<div class="tk" style="background:' + T.color + '">' + T.icon + " " + T.name + "<small>" + T.gen + "</small></div>"; }).join("") + "</div>" +
+   '<div style="text-align:right"><label class="field"><span>✍️ اسمك الثلاثي</span><input id="nm" maxlength="50" value="' + esc(st.name) + '" placeholder="مثال: نورة محمد العتيبي"></label>' +
+   '<div class="field"><span>🏫 شعبتك</span><div class="secs">' + ["ج","د","هـ"].map(function(s){ return '<button data-s="' + s + '" class="' + (st.sec === s ? "on" : "") + '">' + s + "</button>"; }).join("") + "</div></div></div>" +
+   '<p class="mut" style="font-size:16px">15 تفاعلًا • صنّفي كل تفاعل (بدون وزن) • 10 نقاط للإجابة الصحيحة، و5 نقاط إن استعملتِ التلميح 💡</p>' +
+   '<button class="btn w" id="go">ابدئي التحدي 🚀</button></div>';
+  [].forEach.call(document.querySelectorAll("[data-s]"), function(b){ b.onclick = function(){ st.sec = b.dataset.s; home2(); }; });
+  $("#nm").oninput = function(){ st.name = this.value; };
+  $("#go").onclick = start;
+  function home2(){ st.name = $("#nm").value; home(); }
+}
+function start(){
+  st.name = ($("#nm").value || "").replace(/\s+/g, " ").trim();
+  if (st.name.split(" ").length < 2) { alert("اكتبي اسمك الثلاثي (أو الأول واسم العائلة على الأقل) حتى تصل نتيجتك للمعلمة"); return; }
+  if (!st.sec) { alert("اختاري شعبتك"); return; }
+  try { localStorage.setItem("rxn_me", JSON.stringify({name:st.name, sec:st.sec})); } catch(e){}
+  st.qs = buildRound(); st.i = 0; st.score = 0; st.correct = 0; st.ans = []; st.t0 = Date.now();
+  st.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  push(false); question();
+}
+
+/* ===== السؤال ===== */
+function question(){
+  var q = st.qs[st.i]; st.hint = false; st.qStart = Date.now();
+  app.innerHTML =
+   '<div class="top"><span class="pill">👩‍🔬 ' + esc(st.name.split(" ")[0]) + " • " + st.sec + '</span><div class="bar"><i id="pb"></i></div><span class="pill">' + (st.i + 1) + " / " + st.qs.length + '</span><span class="pill" style="color:var(--gold)">⭐ <b id="sc">' + st.score + "</b></span></div>" +
+   '<div class="card pop"><p class="qh">ما نوع هذا التفاعل؟</p><div class="eq">' + rxnFmt(q.eq) + "</div>" +
+   '<div class="opts nogen" id="opts">' + RXN_ORDER.map(function(k){ var T = RXN_TYPES[k];
+      return '<button class="opt" data-t="' + k + '" style="background:' + T.color + '">' + T.icon + " " + T.name + '<span class="g">' + T.gen + "</span></button>"; }).join("") + "</div>" +
+   '<div class="fb" id="fb"></div>' +
+   '<div class="row"><button class="btn hintb" id="hb">💡 تلميح (الصيغة العامة)</button><span class="sp1"></span><button class="btn" id="nx" style="display:none">' + (st.i + 1 < st.qs.length ? "التالي ⬅️" : "النتيجة 🏁") + "</button></div></div>";
+  $("#pb").style.width = (st.i / st.qs.length * 100) + "%";
+  $("#hb").onclick = function(){ st.hint = true; $("#opts").classList.remove("nogen"); this.disabled = true; this.textContent = "💡 قارني بالصيغة العامة لكل نوع"; };
+  [].forEach.call(document.querySelectorAll(".opt"), function(b){ b.onclick = function(){ answer(b.dataset.t); }; });
+}
+function answer(t){
+  var q = st.qs[st.i]; if (st.ans[st.i]) return;
+  var ok = rxnOk(q, t), pts = ok ? (st.hint ? PTS_HINT : PTS_OK) : 0;
+  st.score += pts; if (ok) st.correct++;
+  st.ans[st.i] = {id:q.id, t:q.t, pick:t, ok:ok, hint:st.hint, sec:Math.round((Date.now() - st.qStart) / 1000)};
+  $("#opts").classList.remove("nogen");
+  [].forEach.call(document.querySelectorAll(".opt"), function(b){
+    var k = b.dataset.t; b.disabled = true;
+    if (rxnOk(q, k)) b.classList.add("right"); else if (k === t) b.classList.add("wrong"); else b.classList.add("dim");
+  });
+  var fb = $("#fb");
+  fb.className = "fb " + (ok ? "ok pop" : "bad shake");
+  fb.innerHTML = (ok ? "✅ <b>أحسنتِ!</b> +" + pts + " " : "❌ <b>ليست هذه.</b> الإجابة: <b>" + RXN_TYPES[q.t].name + (q.also ? " وتكوين" : "") + "</b>") +
+    "<br>" + rxnWhy(q) + '<div class="src">📖 من الكتاب: ' + q.p + "</div>";
+  $("#sc").textContent = st.score; $("#hb").style.display = "none"; $("#nx").style.display = "";
+  $("#nx").onclick = function(){ st.i++; if (st.i < st.qs.length) question(); else result(); };
+  beep(ok); push(false);
+}
+
+/* ===== النتيجة ===== */
+function byType(){
+  var o = {}; RXN_ORDER.forEach(function(k){ o[k] = [0, 0]; });
+  st.ans.forEach(function(a){ o[a.t][1]++; if (a.ok) o[a.t][0]++; });
+  return o;
+}
+function result(){
+  var n = st.qs.length, pct = Math.round(st.correct / n * 100), bt = byType();
+  var stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+  var msg = pct >= 90 ? "مصنِّفة محترفة! 🏆" : pct >= 70 ? "أداء رائع، استمري! 🌟" : pct >= 50 ? "جيد، راجعي الأنواع التي أخطأتِ فيها 💪" : "راجعي الجدول 4-9 في الكتاب ثم أعيدي المحاولة 📖";
+  var wrong = st.ans.filter(function(a){ return !a.ok; });
+  app.innerHTML =
+   '<div class="card res pop"><div style="font-size:50px">🏁</div><div class="big">' + st.score + '</div><div class="mut">نقطة</div>' +
+   '<div class="stars">' + "⭐".repeat(stars) + '<span style="opacity:.2">' + "⭐".repeat(3 - stars) + "</span></div>" +
+   '<h2 style="margin:4px 0">' + msg + "</h2><p class=mut>" + st.correct + " إجابة صحيحة من " + n + " (" + pct + "%)</p>" +
+   '<table class="tbl"><tr><th>النوع</th><th>صحيحة</th></tr>' + RXN_ORDER.filter(function(k){ return bt[k][1]; }).map(function(k){
+      return "<tr><td>" + RXN_TYPES[k].icon + " " + RXN_TYPES[k].name + "</td><td>" + bt[k][0] + " / " + bt[k][1] + (bt[k][0] === bt[k][1] ? " ✅" : "") + "</td></tr>"; }).join("") + "</table>" +
+   (wrong.length ? '<h3 style="text-align:right;margin-top:18px">📌 راجعي هذه التفاعلات</h3><table class="tbl">' + wrong.map(function(a){
+      var q = RXN_BANK.find(function(x){ return x.id === a.id; });
+      return '<tr><td class="mini">' + rxnFmt(q.eq) + "</td><td>" + RXN_TYPES[q.t].name + (q.also ? " وتكوين" : "") + "</td></tr>"; }).join("") + "</table>" : "") +
+   '<div class="save" id="sv"></div><div class="row" style="justify-content:center"><button class="btn" id="again">🔁 محاولة جديدة</button></div></div>';
+  $("#again").onclick = home;
+  push(true);
+}
+
+/* ===== إرسال النتيجة للمعلمة ===== */
+function record(done){
+  var n = st.qs.length;
+  return {name:st.name, section:st.sec, grade:"أول ثانوي", score:st.score, correct:st.correct, answered:st.ans.filter(Boolean).length, total:n,
+    pct:Math.round(st.correct / n * 100), done:done, byType:byType(), answers:st.ans.filter(Boolean),
+    secs:Math.round((Date.now() - st.t0) / 1000), startedAt:st.t0, clientTime:new Date().toISOString()};
+}
+function showSave(s){
+  var el = document.getElementById("sv"); if (!el) return;
+  el.innerHTML = s === "ok" ? '<span style="color:var(--ok)">✅ وصلت نتيجتك للمعلمة</span>' : s === "err" ? '<span style="color:var(--bad)">⚠️ لم تُرسل النتيجة بعد — ستُعاد المحاولة تلقائيًا عند الاتصال بالإنترنت. لا تغلقي الصفحة.</span>' : '<span class="mut">⏳ جارٍ إرسال النتيجة…</span>';
+}
+function queue(id, rec){ try { var q = JSON.parse(localStorage.getItem("rxn_q") || "{}"); q[id] = rec; localStorage.setItem("rxn_q", JSON.stringify(q)); } catch(e){} }
+function unqueue(id){ try { var q = JSON.parse(localStorage.getItem("rxn_q") || "{}"); delete q[id]; localStorage.setItem("rxn_q", JSON.stringify(q)); } catch(e){} }
+function send(id, rec, final){
+  if (!db) { if (final) { queue(id, rec); showSave("err"); } return; }
+  var data = Object.assign({}, rec, {ts:firebase.firestore.FieldValue.serverTimestamp()});
+  if (final) { queue(id, rec); showSave("wait"); }
+  var timer = final ? setTimeout(function(){ showSave("err"); }, 12000) : null;
+  db.collection(COL).doc(id).set(data, {merge:true}).then(function(){
+    if (final) { clearTimeout(timer); unqueue(id); showSave("ok"); }
+  }).catch(function(){ if (final) { clearTimeout(timer); showSave("err"); } });
+}
+function push(final){ if (!st.id || st.name === "") return; send(st.id, record(final), final); }
+function flushQueue(){ try { var q = JSON.parse(localStorage.getItem("rxn_q") || "{}"); Object.keys(q).forEach(function(id){ send(id, q[id], true); }); } catch(e){} }
+window.addEventListener("online", flushQueue);
+flushQueue();
+home();
+</script>
+</body>
+</html>
