@@ -5,6 +5,7 @@
   var MY = ["أول ج","أول د","أول هـ","ثاني ج","ثاني د"];
   var PTS_SET = 1;   // نقطة لكل مجموعة أسئلة تجتازها الطالبة (50% فأكثر)
   var PTS_TOP = 1;   // نقطة إضافية لمن تحصل على 90% فأكثر في المجموعة
+  var PTS_CH = 3;    // 3 نقاط لكل «شهادة تميّز لإتمام فصل» (قبلي + دروس الفصل + بعدي)
   if (typeof fetchItems !== "function" || typeof firebase === "undefined") return;
   var original = fetchItems;
   function app(){ return firebase.apps.find(function(a){ return a.name === "mizan"; }) || firebase.initializeApp(CFG, "mizan"); }
@@ -21,6 +22,11 @@
         if (!nn || MY.indexOf(v.cls) < 0) return;
         Object.keys(v.sets || {}).forEach(function(k){
           var s = v.sets[k] || {}, pct = +s.pct || 0, base = "tah:" + nn + ":" + (v.course || "") + ":" + k;
+          if (/^ch\d+$/.test(k)) {
+            r.items.push({key:base, lt:"tah", lk:nn, who:v.name, sub:v.cls, src:"🏆 تحدّي التحصيلي",
+              desc:"🏅 " + (v.course ? v.course + " · " : "") + (s.title || "شهادة إتمام فصل"), pts:PTS_CH, track:"commitment", ts:s.at || 0});
+            return;
+          }
           if (pct < 50) return;
           r.items.push({key:base, lt:"tah", lk:nn, who:v.name, sub:v.cls, src:"🏆 تحدّي التحصيلي",
             desc:(v.course ? v.course + " · " : "") + (s.title || "مجموعة أسئلة") + " (" + pct + "%)", pts:PTS_SET, track:"commitment", ts:s.at || 0});
